@@ -1,0 +1,18 @@
+$ python3 scripts/verify.py --compare
+Page size=16 B   blocks=3   process=50 B
+H = hit   F = free block   F/n = evicted page n
+step   LA  page     LRU    FIFO   CLOCK
+   1    1     0       F       F       F
+   2   18     1       F       F       F
+   3   35     2       F       F       F
+   4    4     0       H       H       H
+   5   49     3     F/1     F/0     F/1
+   6    7     0       H     F/1       H
+   7   38     2       H       H       H
+   8   48     3       H       H       H
+   9   25     1     F/0     F/2     F/2
+  10   42     2       H     F/3     F/0
+LRU    hits=5  faults=5  victims=1,0
+FIFO   hits=3  faults=7  victims=0,1,2,3
+CLOCK  hits=4  faults=6  victims=1,2,0
+$

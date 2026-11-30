@@ -1,0 +1,17 @@
+$ make check
+python3 scripts/verify.py
+PASS  default LRU, empty table and physical address zero
+PASS  partial last page, denied accesses preserve state
+PASS  non-power-of-two page size and offsets
+PASS  one frame, repeated hits and replacement
+PASS  LRU refreshes recency on hits
+PASS  FIFO keeps arrival order on hits
+PASS  CLOCK skips referenced pages and wraps a full turn
+PASS  bitmap crosses a byte boundary and stays full on reuse
+PASS  largest int physical address
+PASS  invalid setup, arithmetic limits and policy names
+PASS  malformed input, EOF and q
+PASS  lecture reference string with three blocks
+PASS  seeded traces match an independent model
+All 13 checks passed.
+$
